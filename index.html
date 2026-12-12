@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMINA - Shop LCD Screens</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+body{background:#0b0e1e;color:#fff;min-height:100vh}
+a{color:inherit;text-decoration:none}
+.topbar{background:#f5b942;color:#111;text-align:center;padding:8px 12px;font-size:13px;font-weight:700}
+header{position:sticky;top:0;z-index:20;background:#12162e;border-bottom:1px solid #2a2f55;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:900;letter-spacing:2px;cursor:pointer;user-select:none}
+.logo span{color:#f5b942}
+.search{flex:1;min-width:180px;display:flex;background:#fff;border-radius:999px;overflow:hidden}
+.search input{flex:1;border:0;padding:11px 14px;outline:none;color:#111}
+.search button{border:0;background:#f5b942;padding:0 18px;font-weight:800;cursor:pointer}
+.hbtn{background:#1e2347;border:1px solid #333a6b;color:#fff;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.cartbtn{background:#f5b942;color:#111}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 16px;background:#141834;white-space:nowrap}
+nav button{border:1px solid #333a6b;background:transparent;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer}
+nav button.active,nav button:hover{background:#f5b942;color:#111;border-color:#f5b942}
+.hero{margin:16px;border-radius:20px;padding:28px;background:linear-gradient(120deg,#2b2a6b,#6a2a8a,#f5b942);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.hero h1{font-size:32px;line-height:1.1}
+.hero p{margin:10px 0 16px;opacity:.9}
+.hero button{background:#fff;color:#111;border:0;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer}
+.hero .badge{background:#111;color:#f5b942;padding:8px 12px;border-radius:999px;font-weight:800}
+.wrap{padding:0 16px 30px;max-width:1200px;margin:0 auto}
+.section-title{font-size:20px;margin:22px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;color:#111;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.screen{height:150px;background:linear-gradient(180deg,#1a1f3a,#0b0e1e);display:flex;align-items:center;justify-content:center;position:relative}
+.screen-inner{width:78%;height:72%;background:linear-gradient(120deg,#7dd3fc,#a78bfa,#f5b942);border:6px solid #111;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111;text-align:center;padding:8px}
+.screen.curved .screen-inner{border-radius:40px / 18px}
+.badge-off{position:absolute;top:10px;left:10px;background:#f5b942;color:#111;font-size:12px;font-weight:800;padding:4px 8px;border-radius:999px}
+.badge-new{position:absolute;top:10px;right:10px;background:#111;color:#fff;font-size:12px;padding:4px 8px;border-radius:999px}
+.card-body{padding:14px}
+.card-body h3{font-size:16px;min-height:40px}
+.stars{color:#f5b942;margin:6px 0;font-size:13px}
+.price{font-size:20px;font-weight:900}
+.old{color:#888;text-decoration:line-through;font-size:14px;font-weight:400;margin-left:6px}
+.specs{font-size:12px;color:#555;margin:8px 0}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;padding:10px;border-radius:999px;cursor:pointer;font-weight:800;border:1px solid #111}
+.row button:first-child{background:#fff}
+.row button:last-child{background:#f5b942;border-color:#f5b942}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:18px}
+.why div{background:#1e2347;border:1px solid #333a6b;padding:16px;border-radius:14px;text-align:center}
+footer{padding:24px 16px;text-align:center;color:#aaa;font-size:13px;border-top:1px solid #2a2f55}
+footer .dot{opacity:.25;cursor:pointer;padding:0 6px}
+/* drawer + modal */
+.drawer{position:fixed;right:0;top:0;width:min(420px,100%);height:100%;background:#fff;color:#111;transform:translateX(105%);transition:.3s;z-index:50;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer-head{padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.drawer-body{flex:1;overflow:auto;padding:16px}
+.cart-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #eee;align-items:center}
+.cart-item .mini{width:70px;height:50px;background:#111;color:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center}
+.qty{display:flex;gap:6px;align-items:center;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ccc;background:#fff;cursor:pointer}
+.drawer-foot{padding:16px;border-top:1px solid #eee}
+.checkout-btn{width:100%;background:#111;color:#fff;border:0;padding:14px;border-radius:999px;font-weight:800;cursor:pointer;margin-top:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal.open{display:flex}
+.modal-box{background:#fff;color:#111;width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:18px;padding:20px}
+.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0 10px}
+.modal-box label{font-size:13px;font-weight:700}
+.close{float:right;border:0;background:#eee;padding:8px 12px;border-radius:999px;cursor:pointer}
+.success{text-align:center;padding:20px}
+.success h2{font-size:28px}
+.owner-note{font-size:12px;color:#888}
+@media(max-width:600px){.hero h1{font-size:26px}.search{order:3;width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar">Free delivery in Abuja on orders over ₦150,000 &nbsp;|&nbsp; Pay on Delivery Available</div>
+<header>
+  <div class="logo" id="logo">LUMINA<span>.</span></div>
+  <div class="search"><input id="searchInput" placeholder="Search for LCD screens..."><button onclick="doSearch()">Search</button></div>
+  <button class="hbtn" onclick="openModal('accountModal')">Sign In</button>
+  <button class="hbtn cartbtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+<nav id="cats">
+  <button class="active" data-cat="All" onclick="setCat('All',this)">Home</button>
+  <button data-cat="Gaming" onclick="setCat('Gaming',this)">Gaming</button>
+  <button data-cat="Office" onclick="setCat('Office',this)">Office</button>
+  <button data-cat="4K" onclick="setCat('4K',this)">4K</button>
+  <button data-cat="Curved" onclick="setCat('Curved',this)">Curved</button>
+  <button data-cat="Portable" onclick="setCat('Portable',this)">Portable</button>
+  <button data-cat="Deals" onclick="setCat('Deals',this)">Deals 🔥</button>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div><div class="badge">BIG LCD SALE • UP TO 30% OFF</div><h1>Shop LCD Screens.<br>Sharp. Bright. Affordable.</h1><p>Gaming, Office, 4K, Curved & Portable — with warranty & Pay on Delivery.</p><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now ↓</button></div>
+    <div style="font-size:64px">🖥️✨</div>
+  </div>
+
+  <div class="section-title"><span id="shop">Featured Products</span><select id="sort" onchange="render()" style="padding:8px;border-radius:999px"><option value="popular">Sort: Popular</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option></select></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="section-title"><span>Why Shop With LUMINA?</span></div>
+  <div class="why"><div>🚚<br><b>Fast Delivery</b><br>Abuja & Lagos in 1-3 days</div><div>💵<br><b>Pay on Delivery</b><br>Pay when it arrives</div><div>🛡️<br><b>1 Year Warranty</b><br>On every screen</div><div>↩️<br><b>Easy Returns</b><br>7 days return</div></div>
+
+  <div class="section-title"><span>Track Order</span></div>
+  <p style="color:#ccc">After you checkout you will get an order number like <b>LMN-12345</b>. Your orders are saved in My Account.</p>
+  <button class="hbtn" style="margin-top:10px" onclick="openModal('accountModal')">View My Orders</button>
+</div>
+
+<footer>© 2026 LUMINA • Abuja, Nigeria • WhatsApp: 0700-000-0000 • Delivery: Abuja, Lagos, Port Harcourt, Kano <span class="dot" id="footerDot">•</span><br><span class="owner-note">Owner? Click logo 5 times to open Owner Panel.</span></footer>
+
+<!-- CART -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><b>Your Cart</b><button onclick="closeCart()">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot"><div style="display:flex;justify-content:space-between"><span>Subtotal</span><b id="subTotal">₦0</b></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Delivery</span><b id="delFee">₦3,500</b></div><div style="display:flex;justify-content:space-between;margin-top:8px;font-size:18px"><span>Total</span><b id="grandTotal">₦0</b></div><p style="font-size:12px;color:#666;margin-top:6px">Free delivery on orders over ₦150,000</p><button class="checkout-btn" onclick="openCheckout()">Checkout →</button></div>
+</div>
+
+<!-- PRODUCT -->
+<div class="modal" id="productModal"><div class="modal-box"><button class="close" onclick="closeModal('productModal')">✕</button><div id="productDetail"></div></div></div>
+<!-- CHECKOUT -->
+<div class="modal" id="checkoutModal"><div class="modal-box"><button class="close" onclick="closeModal('checkoutModal')">✕</button><h2>Checkout</h2><label>Full Name</label><input id="cName" placeholder="e.g. Rahart Amar"><label>Phone</label><input id="cPhone" placeholder="0700..."><label>Delivery Address</label><textarea id="cAddr" placeholder="House, street, area"></textarea><label>City</label><select id="cCity"><option>Abuja</option><option>Lagos</option><option>Port Harcourt</option><option>Kano</option><option>Ibadan</option><option>Other</option></select><label>Delivery</label><select id="cDel"><option>Standard - 1-3 days</option><option>Express - Same day (Abuja)</option></select><label>Payment</label><select id="cPay"><option>Pay on Delivery</option><option>Bank Transfer</option><option>Card (Demo)</option></select><button class="checkout-btn" onclick="placeOrder()">Place Order</button></div></div>
+<!-- SUCCESS -->
+<div class="modal" id="successModal"><div class="modal-box"><div class="success"><div style="font-size:60px">✅</div><h2>Thank you!</h2><p>Your order has been placed.</p><h3 id="orderNo" style="margin:12px 0"></h3><p id="orderInfo"></p><button class="checkout-btn" onclick="closeModal('successModal')">Continue Shopping</button></div></div></div>
+<!-- ACCOUNT -->
+<div class="modal" id="accountModal"><div class="modal-box"><button class="close" onclick="closeModal('accountModal')">✕</button><h2>My Account</h2><p>Demo sign in — any email works in this version.</p><label>Email</label><input placeholder="you@email.com"><label>Password</label><input type="password" placeholder="••••••"><button class="checkout-btn" onclick="closeModal('accountModal');alert('Signed in (Demo)')">Sign In</button><h3 style="margin-top:18px">My Orders</h3><div id="ordersList"></div></div></div>
+<!-- OWNER ACCESS -->
+<div class="modal" id="ownerCodeModal"><div class="modal-box"><button class="close" onclick="closeModal('ownerCodeModal')">✕</button><h2>Owner Access</h2><p>Enter Owner Code</p><input id="ownerCodeInput" type="password" placeholder="Owner code"><button class="checkout-btn" onclick="checkOwner()">Open Owner Panel</button><p style="font-size:12px;color:#888;margin-top:8px">Default code is 1234 — change it inside Owner Panel.</p></div></div>
+<!-- OWNER PANEL -->
+<div class="modal" id="ownerModal"><div class="modal-box"><button class="close" onclick="closeModal('ownerModal')">✕</button><h2>Owner Panel — Add New Screen</h2><label>Screen Name</label><input id="oName" placeholder='e.g. 27" 4K Gaming LCD'><label>Price ₦</label><input id="oPrice" type="number" placeholder="185000"><label>Old Price ₦ (optional)</label><input id="oOld" type="number" placeholder="220000"><label>Category</label><select id="oCat"><option>Gaming</option><option>Office</option><option>4K</option><option>Curved</option><option>Portable</option></select><label>Specs (e.g. 27 inch, 3840x2160, 144Hz)</label><input id="oSpecs" placeholder="27 inch, 3840x2160, 144Hz"><label>Image file name in GitHub (e.g. images/lcd-27.jpg)</label><input id="oImg" placeholder="images/lcd-27.jpg"><p style="font-size:12px;color:#666">On GitHub: 1) Upload your photo to images/ folder 2) Add this name + price here in products.js — same thing.</p><button class="checkout-btn" onclick="ownerAdd()">Add to Shop</button><label style="margin-top:16px;display:block">Change Owner Code</label><input id="newCode" placeholder="New code"><button class="checkout-btn" style="background:#eee;color:#111" onclick="changeCode()">Change Code</button><h3 style="margin-top:16px">My Added Screens</h3><div id="ownerList"></div><button class="checkout-btn" style="background:#eee;color:#111" onclick="closeModal('ownerModal')">Close Owner Panel</button></div></div>
+
+<script>
+// ===== HOW TO ADD A NEW SCREEN ON GITHUB (Vercel + GitHub only) =====
+// 1) Upload your photo to: images/  in GitHub  (e.g. images/lcd-27.jpg)
+// 2) Add ONE line below in this products array:
+//    {name:'27" 4K Gaming LCD', price:185000, old:220000, cat:'4K', specs:'27 inch, 3840x2160, 144Hz', img:'images/lcd-27.jpg'}
+// 3) Commit in GitHub -> Vercel redeploys automatically in ~1 min.
+// ================================================================
+let PRODUCTS = [
+  {name:'24" Full HD Office LCD', price:85000, old:105000, cat:'Office', specs:'24 inch, 1920x1080, 75Hz, IPS', img:'images/lcd-24.jpg'},
+  {name:'27" 2K IPS Monitor', price:145000, old:175000, cat:'Office', specs:'27 inch, 2560x1440, 100Hz, IPS', img:'images/lcd-27.jpg'},
+  {name:'32" 4K UHD LCD', price:210000, old:260000, cat:'4K', specs:'32 inch, 3840x2160, 60Hz, HDR', img:'images/lcd-32.jpg'},
+  {name:'34" Curved Gaming LCD', price:285000, old:350000, cat:'Curved', specs:'34 inch, 3440x1440, 165Hz, Curved', img:'images/lcd-curved.jpg'},
+  {name:'27" Gaming LCD 165Hz', price:195000, old:235000, cat:'Gaming', specs:'27 inch, 2560x1440, 165Hz, 1ms', img:'images/lcd-gaming.jpg'},
+  {name:'15.6" Portable LCD', price:95000, old:120000, cat:'Portable', specs:'15.6 inch, 1920x1080, USB-C, Portable', img:'images/lcd-portable.jpg'},
+  {name:'43" 4K Smart LCD', price:320000, old:390000, cat:'4K', specs:'43 inch, 3840x2160, 60Hz, Smart', img:'images/lcd-43.jpg'},
+  {name:'22" Office LCD', price:68000, old:82000, cat:'Office', specs:'22 inch, 1920x1080, 60Hz', img:'images/lcd-22.jpg'},
+];
+let cart = [];
+let currentCat = 'All';
+let searchTerm = '';
+let ownerCode = '1234';
+let ownerAdded = [];
+let orders = [];
+let clickCount = 0, clickTimer=null;
+
+function fmt(n){return '₦'+Number(n).toLocaleString()}
+function setCat(c,btn){currentCat=c;document.querySelectorAll('#cats button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');render()}
+function doSearch(){searchTerm=document.getElementById('searchInput').value.toLowerCase();render()}
+document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.toLowerCase();render()});
+function allProducts(){return [...PRODUCTS, ...ownerAdded]}
+function render(){
+  let list = allProducts();
+  if(currentCat!=='All'){ if(currentCat==='Deals'){list=list.filter(p=>p.old>p.price)} else list=list.filter(p=>p.cat===currentCat)}
+  if(searchTerm) list=list.filter(p=>p.name.toLowerCase().includes(searchTerm));
+  let sort=document.getElementById('sort').value;
+  if(sort==='low') list.sort((a,b)=>a.price-b.price);
+  if(sort==='high') list.sort((a,b)=>b.price-a.price);
+  let grid=document.getElementById('grid');
+  if(!list.length){grid.innerHTML='<p>No products found. Try another search.</p>';return}
+  grid.innerHTML=list.map((p,i)=>{
+    let idx=allProducts().indexOf(p);
+    let off=p.old?Math.round((1-p.price/p.old)*100):0;
+    return `<div class="card"><div class="screen ${p.cat==='Curved'?'curved':''}"><span class="badge-off">${off?'-'+off+'%':''}</span><div class="screen-inner">${p.name.split(' ')[0]}<br>LCD</div></div><div class="card-body"><h3>${p.name}</h3><div class="stars">★★★★★ (124)</div><div><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:''}</div><div class="specs">${p.specs} • ${p.cat} • In Stock</div><div class="row"><button onclick="viewProduct(${idx})">View</button><button onclick="addToCart(${idx})">Add to Cart</button></div></div></div>`
+  }).join('');
+}
+function viewProduct(idx){
+  let p=allProducts()[idx];
+  document.getElementById('productDetail').innerHTML=`<div class="screen ${p.cat==='Curved'?'curved':''}" style="height:220px"><div class="screen-inner" style="font-size:20px">${p.name}</div></div><h2 style="margin-top:14px">${p.name}</h2><div class="stars">★★★★★ 4.8 (124 reviews)</div><div style="margin:10px 0"><span class="price" style="font-size:26px">${fmt(p.price)}</span> <span class="old">${p.old?fmt(p.old):''}</span></div><p>${p.specs}</p><p style="margin-top:10px;font-size:14px;color:#555">Category: ${p.cat} • Warranty: 1 Year • Delivery: 1-3 days • Pay on Delivery available<br>Image file: ${p.img} — On GitHub, put your photo in images/ with this name.</p><div class="row"><button onclick="addToCart(${idx});closeModal('productModal')">Add to Cart</button><button onclick="addToCart(${idx});closeModal('productModal');openCart()">Buy Now</button></div>`;
+  openModal('productModal');
+}
+function addToCart(idx){
+  let p=allProducts()[idx];
+  let ex=cart.find(c=>c.name===p.name);
+  if(ex) ex.qty++; else cart.push({...p,qty:1});
+  updateCart();
+}
+function updateCart(){
+  document.getElementById('cartCount').innerText=cart.reduce((s,c)=>s+c.qty,0);
+  let body=document.getElementById('cartBody');
+  if(!cart.length){body.innerHTML='<p>Your cart is empty. Add an LCD screen.</p>'}
+  else body.innerHTML=cart.map((c,i)=>`<div class="cart-item"><div class="mini">LCD</div><div style="flex:1"><b>${c.name}</b><br>${fmt(c.price)}<div class="qty"><button onclick="chgQty(${i},-1)">-</button><span>${c.qty}</span><button onclick="chgQty(${i},1)">+</button><button onclick="removeItem(${i})" style="border:0;background:none;color:red;cursor:pointer;margin-left:8px">Remove</button></div></div><b>${fmt(c.price*c.qty)}</b></div>`).join('');
+  let sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  let del=sub===0?0:(sub>=150000?0:3500);
+  document.getElementById('subTotal').innerText=fmt(sub);
+  document.getElementById('delFee').innerText=del===0?'FREE':fmt(del);
+  document.getElementById('grandTotal').innerText=fmt(sub+del);
+}
+function chgQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart()}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function openCart(){document.getElementById('cartDrawer').classList.add('open')}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open')}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+function openCheckout(){if(!cart.length){alert('Cart is empty');return}closeCart();openModal('checkoutModal')}
+function placeOrder(){
+  let name=document.getElementById('cName').value||'Customer';
+  let city=document.getElementById('cCity').value;
+  let pay=document.getElementById('cPay').value;
+  let sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  let del=sub>=150000?0:3500;
+  let total=sub+del;
+  let no='LMN-'+Math.floor(10000+Math.random()*89999);
+  orders.unshift({no,total,city,pay,items:cart.map(c=>c.name+' x'+c.qty).join(', '),status:'Processing'});
+  document.getElementById('orderNo').innerText='Order '+no;
+  document.getElementById('orderInfo').innerText=`Total ${fmt(total)} • ${city} • ${pay} • ${cart.reduce((s,c)=>s+c.qty,0)} item(s)`;
+  document.getElementById('ordersList').innerHTML=orders.map(o=>`<div style="border:1px solid #eee;padding:10px;border-radius:10px;margin-top:8px"><b>${o.no}</b> — ${fmt(o.total)} — ${o.status}<br><span style="font-size:12px">${o.items}</span></div>`).join('')||'No orders yet';
+  cart=[];updateCart();closeModal('checkoutModal');openModal('successModal');
+}
+function ownerAdd(){
+  let n=document.getElementById('oName').value.trim();
+  let pr=Number(document.getElementById('oPrice').value);
+  if(!n||!pr){alert('Please enter name and price');return}
+  let p={name:n,price:pr,old:Number(document.getElementById('oOld').value)||pr,cat:document.getElementById('oCat').value,specs:document.getElementById('oSpecs').value||'New LCD',img:document.getElementById('oImg').value||'images/new.jpg'};
+  ownerAdded.unshift(p);render();renderOwnerList();alert('Added! It is now at the top of the shop.');
+}
+function renderOwnerList(){document.getElementById('ownerList').innerHTML=ownerAdded.map((p,i)=>`<div style="border:1px solid #eee;padding:10px;border-radius:10px;margin-top:8px;display:flex;justify-content:space-between"><span><b>${p.name}</b> — ${fmt(p.price)}</span><button onclick="ownerAdded.splice(${i},1);render();renderOwnerList()" style="border:0;background:#fee;color:red;padding:6px 10px;border-radius:999px;cursor:pointer">Delete</button></div>`).join('')||'No added screens yet';}
+function checkOwner(){let v=document.getElementById('ownerCodeInput').value;if(v===ownerCode){closeModal('ownerCodeModal');renderOwnerList();openModal('ownerModal')}else alert('Wrong code')}
+function changeCode(){let v=document.getElementById('newCode').value.trim();if(v){ownerCode=v;alert('Owner code changed to: '+v)}}
+function openOwnerAccess(){openModal('ownerCodeModal')}
+document.getElementById('logo').addEventListener('click',()=>{clickCount++;clearTimeout(clickTimer);clickTimer=setTimeout(()=>clickCount=0,3000);if(clickCount>=5){clickCount=0;openOwnerAccess()}});
+document.getElementById('footerDot').addEventListener('click',openOwnerAccess);
+render();updateCart();
+</script>
+</body>
+</html>
